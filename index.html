@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emmy shopping - Order Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shop">
+    <!-- LOGIN / REGISTER SCREEN -->
+    <div id="authScreen">
+      <header>
+        <h1>Emmy Online Shop</h1>
+        <p id="authTitle">Login to continue</p>
+      </header>
+      <div class="auth-box">
+        <input type="text" id="authName" placeholder="Full Name" class="input" style="display:none;">
+        <input type="tel" id="authPhone" placeholder="Phone Number e.g 08012345678" class="input">
+        <input type="password" id="authPin" placeholder="4-Digit PIN" class="input" maxlength="4">
+        <button class="btn auth-btn" id="authBtn">Login</button>
+        <p class="toggle-auth">New customer? <span id="toggleAuth">Register here</span></p>
+      </div>
+    </div>
+
+    <!-- MAIN SHOP - Hidden until login -->
+    <div id="shopScreen" style="display:none;">
+      <header>
+        <div class="user-bar">
+          <div>
+            <h2>Hi, <span id="userName"></span></h2>
+            <p class="balance">Outstanding Balance: <span id="userBalance">₦0</span></p>
+          </div>
+          <button class="btn logout" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <div class="menu">
+        <div class="item" data-name="Oraimo powerbank 20000mah" data-price="18000">
+          <div class="item-info">
+            <h3>Oraimo powerbank 20000mah</h3>
+            <p>₦18,000</p>
+          </div>
+          <div class="item-controls">
+            <button class="btn minus">-</button>
+            <span class="qty">0</span>
+            <button class="btn plus">+</button>
+          </div>
+        </div>
+
+        <div class="item" data-name="Itel powerbank 20000mah" data-price="18000">
+          <div class="item-info">
+            <h3>Itel powerbank 20000mah</h3>
+            <p>₦18,000</p>
+          </div>
+          <div class="item-controls">
+            <button class="btn minus">-</button>
+            <span class="qty">0</span>
+            <button class="btn plus">+</button>
+          </div>
+        </div>
+
+        <div class="item" data-name="New edge powerbank 20000mah" data-price="18000">
+          <div class="item-info">
+            <h3>New edge powerbank 20000mah</h3>
+            <p>₦18,000</p>
+          </div>
+          <div class="item-controls">
+            <button class="btn minus">-</button>
+            <span class="qty">0</span>
+            <button class="btn plus">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="customer">
+        <select id="paymentMethod" class="input">
+          <option value="">Select Payment Method</option>
+          <option value="Pay Online Full">Pay Full Amount Online</option>
+          <option value="Pay Installment">Pay Small Small - Installment</option>
+          <option value="Bank Transfer">Bank Transfer - I will send proof</option>
+          <option value="Cash on Delivery">Cash on Delivery</option>
+        </select>
+
+        <div id="installmentBox" style="display:none;">
+          <label class="label">How much are you paying today?</label>
+          <select id="installmentAmount" class="input">
+            <option value="3000">₦3,000</option>
+            <option value="4000">₦4,000</option>
+            <option value="5000">₦5,000</option>
+            <option value="custom">Other Amount</option>
+          </select>
+          <input type="number" id="customAmount" placeholder="Enter amount" class="input" style="display:none;margin-top:8px;">
+        </div>
+      </div>
+
+      <div class="cart">
+        <div class="cart-total">
+          <span>New Order Total:</span>
+          <span class="total-price">₦0</span>
+        </div>
+        <button class="btn checkout">Order via WhatsApp</button>
+      </div>
+
+      <div class="history">
+        <h3>Your Payment History</h3>
+        <div id="historyList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
